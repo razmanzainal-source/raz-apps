@@ -61,7 +61,6 @@ export async function onRequestGet({ params, request, env }) {
   const image = `${origin}/assets/og/${encodeURIComponent(slug)}.png`;
 
   const head = [
-    `<meta name="author" content="Razman Zainal">`,
     `<meta property="og:image:alt" content="${esc(app.name)} — ${esc(app.tagline)}">`,
     `<link rel="canonical" href="${esc(pageUrl)}">`,
     `<script>window.__APP_SLUG__=${JSON.stringify(slug)};</script>`,
