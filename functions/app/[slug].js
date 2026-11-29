@@ -20,10 +20,13 @@ function esc(value) {
 
 function metaDescription(app) {
   let text = String(app.description || app.tagline || '').replace(/\s+/g, ' ').trim();
-  if (text.length > 200) {
-    text = text.slice(0, 197).replace(/\s+\S*$/, '') + '…';
+  const credit = 'Dibangunkan oleh Razman Zainal.';
+  if (text.length > 165) {
+    text = text.slice(0, 162).replace(/\s+\S*$/, '') + '… ';
+  } else {
+    text += ' ';
   }
-  return text;
+  return text + credit;
 }
 
 export async function onRequestGet({ params, request, env }) {
@@ -58,6 +61,7 @@ export async function onRequestGet({ params, request, env }) {
   const image = `${origin}/assets/og/${encodeURIComponent(slug)}.png`;
 
   const head = [
+    `<meta name="author" content="Razman Zainal">`,
     `<meta property="og:image:alt" content="${esc(app.name)} — ${esc(app.tagline)}">`,
     `<link rel="canonical" href="${esc(pageUrl)}">`,
     `<script>window.__APP_SLUG__=${JSON.stringify(slug)};</script>`,

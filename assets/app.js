@@ -173,19 +173,22 @@ async function copyText(text) {
 
 function openShare({ title, text, url }) {
   const dlg = $('#share');
-  const body = `${text}\n\n${url}`;
+  // Setiap kongsi membawa nama pembangun — sama ada di WhatsApp, FB, X,
+  // Telegram, salinan teks mahupun share sheet asli telefon.
+  const credited = `${text}\n\n👤 Dibangunkan oleh Razman Zainal`;
+  const body = `${credited}\n\n${url}`;
   $('#share-preview').textContent = body;
 
   const enc = encodeURIComponent;
   $('#share-wa').href = `https://wa.me/?text=${enc(body)}`;
-  $('#share-tg').href = `https://t.me/share/url?url=${enc(url)}&text=${enc(text)}`;
+  $('#share-tg').href = `https://t.me/share/url?url=${enc(url)}&text=${enc(credited)}`;
   $('#share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`;
-  $('#share-x').href = `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(url)}`;
+  $('#share-x').href = `https://twitter.com/intent/tweet?text=${enc(credited)}&url=${enc(url)}`;
 
   const nativeBtn = $('#share-native');
   if (navigator.share) {
     nativeBtn.hidden = false;
-    nativeBtn.onclick = () => navigator.share({ title, text, url }).catch(() => {});
+    nativeBtn.onclick = () => navigator.share({ title, text: credited, url }).catch(() => {});
   } else {
     nativeBtn.hidden = true;
   }

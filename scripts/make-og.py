@@ -141,7 +141,8 @@ def build(app):
         d.text((cx + 17, 530), chip, font=cf, fill=WHITE)
         cx += cw + 12
 
-    d.text((72, 584), "raz-apps.pages.dev", font=font(REG, 24), fill=(124, 132, 152))
+    d.text((72, 576), "raz-apps.pages.dev", font=font(REG, 21), fill=(124, 132, 152))
+    d.text((72, 602), "Dibangunkan oleh Razman Zainal", font=font(REG, 21), fill=(214, 220, 236))
 
     # Telefon / tangkapan skrin di kanan.
     shots = app.get("shots") or []
