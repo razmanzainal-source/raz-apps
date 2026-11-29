@@ -17,6 +17,7 @@ project_for() {
   case "$1" in
     kataquest)          echo "kataquest" ;;
     matematik-tahun3)   echo "matematik_tahun3" ;;
+    matematik-tahun1)   echo "matematik_tahun1" ;;
     sains-tahun2)       echo "sains_tahun2" ;;
     sains-tahun5)       echo "sains_tahun5" ;;
     sejarah-tahun5)     echo "sejarah_tahun5" ;;
@@ -29,7 +30,7 @@ project_for() {
 }
 
 # Semua slug yang ada versi web.
-ALL_SLUGS="kataquest matematik-tahun3 sains-tahun2 sains-tahun5 sejarah-tahun5 ulangkaji-upkk papan-kira neon-beat volt-arena"
+ALL_SLUGS="kataquest matematik-tahun3 matematik-tahun1 sains-tahun2 sains-tahun5 sejarah-tahun5 ulangkaji-upkk papan-kira neon-beat volt-arena"
 
 # App yang belum boleh build web (plugin guna dart:ffi / Firebase sahaja):
 #   membaca-menulis, voiceless, hidup-plus

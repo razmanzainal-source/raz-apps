@@ -80,13 +80,13 @@
         "Luar talian"
       ],
       "version": "1.0.0",
-      "web": null,
+      "web": "apps/matematik-tahun1/",
       "apk": {
         "file": "cerita-kira-1.0.0.apk",
         "size": "52 MB",
         "label": "universal"
       },
-      "ios": null,
+      "ios": "https://apps.apple.com/my/app/cerita-kira/id6838502630",
       "featured": false
     },
     {
