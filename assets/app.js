@@ -139,7 +139,9 @@ function shareMessage(app) {
 function shareLink(app) {
   // Setiap app ada URL sendiri (/app/<slug>) supaya pratonton kongsi
   // (WhatsApp/Facebook/X) memaparkan kad OG app itu, bukan kad laman utama.
-  return `${location.origin}/app/${encodeURIComponent(app.slug)}`;
+  // ?v=3 memaksa WhatsApp/FB mengambil semula gambar (cache lama tidak
+  // mempunyai nama pembangun / kad app baharu).
+  return `${location.origin}/app/${encodeURIComponent(app.slug)}?v=3`;
 }
 
 function siteMessage() {
@@ -375,8 +377,8 @@ function openDetail(slug) {
 
   // URL boleh dikongsi: /app/<slug> (kad OG sendiri) atau .../#slug
   if (location.pathname.startsWith('/app/')) {
-    const path = `/app/${encodeURIComponent(app.slug)}`;
-    if (location.pathname !== path) history.replaceState(null, '', path);
+    const path = `/app/${encodeURIComponent(app.slug)}?v=3`;
+    if (location.pathname + location.search !== path) history.replaceState(null, '', path);
   } else if (location.hash !== `#${app.slug}`) {
     history.replaceState(null, '', `#${app.slug}`);
   }

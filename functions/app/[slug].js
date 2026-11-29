@@ -57,8 +57,9 @@ export async function onRequestGet({ params, request, env }) {
 
   const title = `${app.name} — ${app.tagline} | ${SITE}`;
   const description = metaDescription(app);
-  const pageUrl = `${origin}/app/${encodeURIComponent(slug)}`;
-  const image = `${origin}/assets/og/${encodeURIComponent(slug)}.png`;
+  const V = '3';
+  const pageUrl = `${origin}/app/${encodeURIComponent(slug)}?v=${V}`;
+  const image = `${origin}/assets/og/${encodeURIComponent(slug)}.png?v=${V}`;
 
   const head = [
     `<meta property="og:image:alt" content="${esc(app.name)} — ${esc(app.tagline)}">`,
