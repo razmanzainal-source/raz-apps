@@ -125,6 +125,8 @@ def build(app):
         chips.append("v" + str(app["version"]))
     if app.get("apk"):
         chips.append("Android APK")
+    if app.get("play"):
+        chips.append("Google Play")
     if app.get("ios"):
         chips.append("App Store")
     if app.get("web"):

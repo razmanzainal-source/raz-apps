@@ -96,6 +96,13 @@ function actionButtons(app, compact = false) {
     </a>`);
   }
 
+  if (app.play) {
+    out.push(`<a class="btn btn-secondary" href="${esc(app.play)}" target="_blank" rel="noopener"
+      data-track="play" data-slug="${esc(app.slug)}">
+      ${Icons.play} Google Play
+    </a>`);
+  }
+
   if (app.ios) {
     out.push(`<a class="btn btn-ghost" href="${esc(app.ios)}" target="_blank" rel="noopener"
       data-track="ios" data-slug="${esc(app.slug)}">
@@ -128,6 +135,7 @@ function shareMessage(app) {
 
   const where = [];
   if (app.apk) where.push('Android (APK)');
+  if (app.play) where.push('Android (Google Play)');
   if (app.ios) where.push('iPhone (App Store)');
   if (app.web) where.push('cuba terus dalam browser');
 
@@ -245,6 +253,7 @@ function allAppsMessage() {
       return;
     }
     if (app.apk) lines.push(`   🤖 APK: ${releaseUrl(app.apk.file)}`);
+    if (app.play) lines.push(`   ▶️ Google Play: ${app.play}`);
     if (app.ios) lines.push(`   🍎 iPhone: ${app.ios}`);
     if (app.web) lines.push(`   🌐 Web: ${location.origin}/apps/${app.slug}/`);
     lines.push('');
@@ -269,6 +278,7 @@ function cardHtml(app) {
   if (!app.comingSoon) {
     if (app.web) meta.push('Web');
     if (app.apk) meta.push(`Android · ${esc(app.apk.label || 'APK')}`);
+    if (app.play) meta.push('Google Play');
     if (app.ios) meta.push('iOS');
   }
 
@@ -332,11 +342,11 @@ function renderFilters() {
 function renderStats() {
   const total = APP_LIST.length;
   const web = APP_LIST.filter((a) => a.web).length;
-  const android = APP_LIST.filter((a) => a.apk).length;
+  const android = APP_LIST.filter((a) => a.apk || a.play).length;
   $('#stats').innerHTML = `
     <span class="stat"><strong>${total}</strong> aplikasi</span>
     <span class="stat"><strong>${web}</strong> boleh dicuba dalam browser</span>
-    <span class="stat"><strong>${android}</strong> APK Android</span>`;
+    <span class="stat"><strong>${android}</strong> Android</span>`;
 }
 
 function openDetail(slug) {

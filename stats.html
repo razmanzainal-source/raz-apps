@@ -102,6 +102,7 @@ function render(data) {
   $('#totals').innerHTML = [
     badge('Lawatan', t.page || 0),
     badge('Klik APK', t.apk || 0),
+    badge('Klik Google Play', t.play || 0),
     badge('Klik Browser', t.browser || 0),
     badge('Klik App Store', t.ios || 0),
     badge('Kongsi', t.share || 0),
@@ -110,17 +111,17 @@ function render(data) {
 
   const apps = data.apps || {};
   const rows = Object.entries(apps)
-    .map(([slug, v]) => ({ slug, apk: v.apk || 0, browser: v.browser || 0, ios: v.ios || 0, share: v.share || 0, total: (v.apk||0)+(v.browser||0)+(v.ios||0)+(v.share||0) }))
+    .map(([slug, v]) => ({ slug, apk: v.apk || 0, play: v.play || 0, browser: v.browser || 0, ios: v.ios || 0, share: v.share || 0, total: (v.apk||0)+(v.play||0)+(v.browser||0)+(v.ios||0)+(v.share||0) }))
     .sort((a, b) => b.total - a.total);
 
   $('#apps').innerHTML = `
-    <tr><th>App</th><th class="n">APK</th><th class="n">Browser</th><th class="n">iOS</th><th class="n">Kongsi</th><th class="n">Jumlah</th></tr>
+    <tr><th>App</th><th class="n">APK</th><th class="n">Play</th><th class="n">Browser</th><th class="n">iOS</th><th class="n">Kongsi</th><th class="n">Jumlah</th></tr>
     ${rows.map((r) => {
       const app = APPS[r.slug];
       const label = app ? app.name : r.slug;
       const icon = app && app.icon ? `<img src="${app.icon}" alt="">` : '';
-      return `<tr><td><span class="app-cell">${icon}${label}</span></td><td class="n">${r.apk}</td><td class="n">${r.browser}</td><td class="n">${r.ios}</td><td class="n">${r.share}</td><td class="n"><strong>${r.total}</strong></td></tr>`;
-    }).join('') || '<tr><td colspan="6">Belum ada data.</td></tr>'}`;
+      return `<tr><td><span class="app-cell">${icon}${label}</span></td><td class="n">${r.apk}</td><td class="n">${r.play}</td><td class="n">${r.browser}</td><td class="n">${r.ios}</td><td class="n">${r.share}</td><td class="n"><strong>${r.total}</strong></td></tr>`;
+    }).join('') || '<tr><td colspan="7">Belum ada data.</td></tr>'}`;
 
   const days = data.days || {};
 

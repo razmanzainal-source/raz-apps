@@ -1,8 +1,8 @@
 // Kaunter ringan untuk Raz Apps.
-// POST /api/hit  { t: "page"|"apk"|"browser"|"ios"|"share", s: "<slug>", r: "<sumber>" }
+// POST /api/hit  { t: "page"|"apk"|"play"|"browser"|"ios"|"share", s: "<slug>", r: "<sumber>" }
 // Tiada IP, tiada cookie, tiada profil individu — hanya pembilang agregat.
 
-const ALLOWED = new Set(['page', 'apk', 'browser', 'ios', 'share']);
+const ALLOWED = new Set(['page', 'apk', 'play', 'browser', 'ios', 'share']);
 
 // Bot / crawler / scanner tidak dikira sebagai pelawat manusia.
 const BOT_UA = /bot|crawl|spider|headless|phantom|puppeteer|playwright|python|curl|wget|scrapy|monitor|uptime|pingdom|lighthouse|preview|facebookexternalhit|whatsapp|telegrambot|slackbot|discordbot|embedly|scan|security|nikto|nmap|masscan|zgrab|semrush|ahrefs|mj12|dotbot|petalbot|bytespider|gptbot|claude|ccbot/i;

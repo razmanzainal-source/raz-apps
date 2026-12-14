@@ -324,13 +324,10 @@
       ],
       "version": "1.0.0",
       "web": null,
-      "apk": {
-        "file": "neon-beat-1.0.0.apk",
-        "size": "51 MB",
-        "label": "universal"
-      },
+      "apk": null,
       "ios": "https://apps.apple.com/my/app/neon-beat-by-raz/id6834316867",
-      "featured": false
+      "featured": false,
+      "play": "https://play.google.com/store/apps/details?id=com.razman.neonbeat"
     },
     {
       "slug": "hidup-plus",
@@ -373,13 +370,10 @@
       ],
       "version": "1.0.9",
       "web": null,
-      "apk": {
-        "file": "chaos-factory-1.0.9.apk",
-        "size": "77 MB",
-        "label": "universal"
-      },
+      "apk": null,
       "ios": "https://apps.apple.com/app/id6832373613",
-      "featured": false
+      "featured": false,
+      "play": "https://play.google.com/store/apps/details?id=com.razmandigitallabs.chaosfactory"
     },
     {
       "slug": "niagalite",
