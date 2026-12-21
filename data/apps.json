@@ -444,10 +444,10 @@
         "Mini-game",
         "Luar talian"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "web": "apps/kantin-pintar/",
       "apk": {
-        "file": "kantin-pintar-1.0.0.apk",
+        "file": "kantin-pintar-1.0.1.apk",
         "size": "49 MB",
         "label": "universal"
       },
