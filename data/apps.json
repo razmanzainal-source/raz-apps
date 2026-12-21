@@ -453,6 +453,36 @@
       },
       "ios": "https://apps.apple.com/my/app/kantin-pintar-by-raz/id6834790817",
       "featured": false
+    },
+    {
+      "slug": "writequest",
+      "name": "WriteQuest",
+      "tagline": "Pengembaraan menulis tangan untuk kanak-kanak",
+      "description": "Setiap perkataan memulakan pengembaraan. Kanak-kanak menulis ayat cerita sebenar dengan stylus (atau jari) pada kertas empat baris, dan setiap ayat yang siap membuka bab cerita bergambar seterusnya. Ada mod Surih, Salin dan Tulis sendiri, jurulatih Quill yang memberi maklum balas satu-satu, jurnal tulisan, serta kawasan ibu bapa dengan statistik, graf kemajuan dan laporan PDF. 5 dunia cerita, 250 ayat latihan dalam Bahasa Melayu & Inggeris, 100% luar talian.",
+      "icon": "assets/icons/writequest.png",
+      "shots": [
+        "assets/shots/writequest-1.png",
+        "assets/shots/writequest-2.png",
+        "assets/shots/writequest-3.png",
+        "assets/shots/writequest-4.png",
+        "assets/shots/writequest-5.png",
+        "assets/shots/writequest-6.png"
+      ],
+      "category": "pendidikan",
+      "tags": [
+        "Tulisan tangan",
+        "Cerita",
+        "Luar talian"
+      ],
+      "version": "1.0.0",
+      "web": null,
+      "apk": {
+        "file": "writequest-1.0.0.apk",
+        "size": "60 MB",
+        "label": "universal"
+      },
+      "ios": null,
+      "featured": false
     }
   ]
 }
